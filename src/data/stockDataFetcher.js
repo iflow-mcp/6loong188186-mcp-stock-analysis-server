@@ -3,8 +3,8 @@
  * 负责从各种API获取股票价格和新闻数据
  */
 
-const axios = require('axios');
-const dotenv = require('dotenv');
+import axios from 'axios';
+import dotenv from 'dotenv';
 
 // 加载环境变量
 dotenv.config();
@@ -19,7 +19,9 @@ class StockDataFetcher {
     this.apiKey = config.apiKey || process.env.STOCK_API_KEY;
     this.newsApiKey = config.newsApiKey || process.env.NEWS_API_KEY;
     this.dataProvider = config.dataProvider || 'yahoo'; // 默认使用雅虎财经API
+    console.log('数据获取器实例创建成功', process.env);
   }
+
 
   /**
    * 获取股票价格数据
@@ -246,4 +248,4 @@ class StockDataFetcher {
   }
 }
 
-module.exports = StockDataFetcher;
+export default StockDataFetcher;  

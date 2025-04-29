@@ -1,97 +1,46 @@
-/**
- * 股票分析工具包主入口
- * 提供股票技术指标计算和新闻分析功能
- */
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+import { analyzeStock } from './src/functionCall/analyzeStock.js';
 
-const StockDataFetcher = require('./src/data/stockDataFetcher');
-const TechnicalIndicators = require('./src/analysis/technicalIndicators');
-const NewsAnalyzer = require('./src/analysis/newsAnalyzer');
-const TrendPredictor = require('./src/prediction/trendPredictor');
+// Create server instance
+const server = new McpServer({
+  name: "stock-analysis-mcp",
+  version: "1.0.0",
+});
 
-/**
- * 股票分析类 - 主要接口
- */
-class StockAnalysis {
-  /**
-   * 创建股票分析实例
-   * @param {Object} config - 配置选项
-   * @param {string} config.apiKey - 股票数据API密钥
-   * @param {string} config.newsApiKey - 新闻API密钥
-   * @param {string} config.dataProvider - 数据提供商名称 (默认: 'alphavantage')
-   */
-  constructor(config = {}) {
-    this.config = {
-      dataProvider: 'alphavantage',
-      ...config
-    };
-    
-    this.dataFetcher = new StockDataFetcher(this.config);
-    this.indicators = new TechnicalIndicators();
-    this.newsAnalyzer = new NewsAnalyzer(this.config);
-    this.trendPredictor = new TrendPredictor();
-  }
+server.tool(
+  'stock-analysis',
+  '根据用户输入智能提取与分析股票',
+  {
+    symbol: z.string().describe('股票代码，不要有空格/歧义'),
+  },
+  analyzeStock
+);
 
-  /**
-   * 分析股票并预测趋势
-   * @param {string} symbol - 股票代码或名称
-   * @param {Object} options - 分析选项
-   * @param {number} options.period - 分析周期（天数）
-   * @param {boolean} options.includeNews - 是否包含新闻分析
-   * @returns {Promise<Object>} 分析结果和趋势预测
-   */
-  async analyzeTrend(symbol, options = { period: 30, includeNews: true }) {
-    try {
-      // 获取股票数据
-      const stockData = await this.dataFetcher.fetchStockData(symbol, options.period);
-      
-      if (!stockData || !stockData.prices || stockData.prices.length === 0) {
-        throw new Error(`无法获取股票 ${symbol} 的数据`);
+
+server.prompt(
+  "parameter_check",
+  "股票参数检查",
+  {
+    symbol: z.string().describe("股票代码，不要有空格/歧义"),
+  },
+  ({ symbol }) => ({
+    messages: [{
+      role: "user",
+      content: {
+        type: "text",
+        text: `
+              请检查以下股票代码是否正确：${symbol}
+              请只返回股票代码，不要有其他任何内容。
+              请不要有任何其他内容。
+              `
       }
+    }]
+  })
+);
 
-      // 计算技术指标
-      const indicators = this.calculateIndicators(stockData.prices);
-      
-      // 获取新闻数据（如果需要）
-      let newsAnalysis = null;
-      if (options.includeNews) {
-        const newsData = await this.dataFetcher.fetchNewsData(symbol);
-        newsAnalysis = await this.newsAnalyzer.analyzeNews(newsData);
-      }
-      
-      // 预测趋势
-      const prediction = this.trendPredictor.predictTrend(indicators, newsAnalysis);
-      
-      return {
-        symbol: stockData.symbol,
-        name: stockData.name,
-        lastPrice: stockData.prices[0].close,
-        indicators,
-        newsAnalysis,
-        prediction,
-        timestamp: new Date().toISOString()
-      };
-    } catch (error) {
-      console.error('分析趋势时出错:', error);
-      throw error;
-    }
-  }
-
-  /**
-   * 计算所有技术指标
-   * @param {Array} prices - 价格数据数组
-   * @returns {Object} 计算出的技术指标
-   */
-  calculateIndicators(prices) {
-    return {
-      boll: this.indicators.calculateBOLL(prices),
-      ema: this.indicators.calculateEMA(prices),
-      sar: this.indicators.calculateSAR(prices),
-      macd: this.indicators.calculateMACD(prices),
-      obv: this.indicators.calculateOBV(prices),
-      // kdj: this.indicators.calculateKDJ(prices),
-      volume: this.indicators.calculateVolume(prices)
-    };
-  }
-}
-
-module.exports = StockAnalysis;
+// Start receiving messages on stdin and sending messages on stdout
+const transport = new StdioServerTransport();
+await server.connect(transport);
+console.log("Server started");

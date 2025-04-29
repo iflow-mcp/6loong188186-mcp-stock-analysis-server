@@ -3,7 +3,7 @@
  * 负责分析股票相关新闻并提取情感倾向
  */
 
-const { SentimentAnalyzer } = require('node-nlp');
+import { SentimentAnalyzer } from 'node-nlp'
 
 class NewsAnalyzer {
   /**
@@ -33,21 +33,21 @@ class NewsAnalyzer {
     try {
       // 提取关键词和主题
       const keywords = this._extractKeywords(newsData);
-      
+
       // 分析情感
       const sentimentResults = await Promise.all(
         newsData.map(article => this._analyzeSentiment(article.title + '. ' + (article.description || '')))
       );
-      
+
       // 计算平均情感分数
       const totalScore = sentimentResults.reduce((sum, result) => sum + result.score, 0);
       const avgScore = totalScore / sentimentResults.length;
-      
+
       // 确定整体情感
       let overallSentiment = 'neutral';
       if (avgScore > 0.2) overallSentiment = 'positive';
       if (avgScore < -0.2) overallSentiment = 'negative';
-      
+
       // 准备分析后的文章数据
       const analyzedArticles = newsData.map((article, index) => ({
         title: article.title,
@@ -56,7 +56,7 @@ class NewsAnalyzer {
         sentiment: sentimentResults[index].sentiment,
         score: sentimentResults[index].score
       })).slice(0, 5); // 只返回前5篇文章
-      
+
       return {
         sentiment: overallSentiment,
         score: avgScore,
@@ -82,7 +82,7 @@ class NewsAnalyzer {
   async _analyzeSentiment(text) {
     try {
       const result = await this.sentimentAnalyzer.getSentiment(text);
-      
+
       return {
         sentiment: result.vote,
         score: result.score
@@ -106,13 +106,13 @@ class NewsAnalyzer {
       .split(/\s+/)
       .filter(word => word.length > 2) // 过滤短词
       .filter(word => !this._isStopWord(word)); // 过滤停用词
-    
+
     // 计算词频
     const wordFreq = {};
     allWords.forEach(word => {
       wordFreq[word] = (wordFreq[word] || 0) + 1;
     });
-    
+
     // 按频率排序并返回前10个关键词
     return Object.entries(wordFreq)
       .sort((a, b) => b[1] - a[1])
@@ -130,4 +130,5 @@ class NewsAnalyzer {
   }
 }
 
-module.exports = NewsAnalyzer;
+
+export default NewsAnalyzer;

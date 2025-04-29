@@ -11,7 +11,7 @@
   - 抛物线转向指标(SAR)
   - MACD(9,21,7)
   - 能量潮指标(OBV)
-  - KDJ指标
+  - RSI指标
   - 成交量分析
 - 分析股票相关新闻的情感倾向
 - 综合技术指标和新闻分析预测股票趋势
@@ -108,7 +108,7 @@ new StockAnalysis(config)
     - `sar` (Object): SAR指标
     - `macd` (Object): MACD指标
     - `obv` (Object): OBV指标
-    - `kdj` (Object): KDJ指标
+    - `RSI` (Object): RSI指标
     - `volume` (Object): 成交量指标
   - `newsAnalysis` (Object): 新闻分析结果
     - `sentiment` (String): 整体情感倾向
