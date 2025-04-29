@@ -1,0 +1,28 @@
+{
+  "name": "stock-analysis-mcp",
+  "version": "1.0.0",
+  "description": "股票分析工具包，提供技术指标计算和新闻分析功能",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "start": "node examples/example.js"
+  },
+  "keywords": [
+    "stock",
+    "analysis",
+    "technical-indicators",
+    "news-analysis",
+    "trend-prediction"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.2",
+    "technicalindicators": "^3.1.0",
+    "node-nlp": "^4.27.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
