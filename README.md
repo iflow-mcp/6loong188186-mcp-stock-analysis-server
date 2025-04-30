@@ -121,12 +121,6 @@ new StockAnalysis(config)
     - `score` (Number): 综合评分
     - `conclusion` (String): 预测结论
 
-## 获取API密钥
-
-### Alpha Vantage API
-
-1. 访问 [Alpha Vantage官网](https://www.alphavantage.co/support/#api-key)
-2. 注册并获取免费API密钥
 
 ### News API
 
@@ -142,10 +136,8 @@ new StockAnalysis(config)
 - 自定义趋势预测算法：修改`TrendPredictor`类
 
 ## 注意事项
-
-- Alpha Vantage免费API有调用频率限制（每分钟5次，每天500次）
 - News API在免费计划中也有使用限制
 
 ## 许可证
 
-MIT
+Apache License 2.0
