@@ -104,6 +104,13 @@ NEWS_API_KEY=your_newsapi_key
 ## 注意事项
 - News API在免费计划中也有使用限制
 
+## 许可证
+
+Apache License 2.0
+
+## 感谢打赏
+![alt text](image.png)
+
 ## 使用效果
 ![alt text](image-1.png)
 
@@ -111,9 +118,7 @@ NEWS_API_KEY=your_newsapi_key
       <source id="mp4" src="./usecase.mp4" type="video/mp4">
 </videos>
 
-## 感谢打赏
-![alt text](image.png)
 
-## 许可证
 
-Apache License 2.0
+
+
