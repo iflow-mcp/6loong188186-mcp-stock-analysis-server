@@ -133,12 +133,6 @@ class StockDataFetcher {
 
       // 按日期降序排序
       prices.sort((a, b) => new Date(b.date) - new Date(a.date));
-      console.log('雅虎数据', {
-        symbol,
-        name: stockName,
-        prices
-      });
-
       return {
         symbol,
         name: stockName,

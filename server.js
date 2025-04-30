@@ -1,11 +1,12 @@
+#!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { analyzeStock } from './src/functionCall/analyzeStock.js';
 
-// Create server instance
+// 初始化服务
 const server = new McpServer({
-  name: "stock-analysis-mcp",
+  name: "mcp-stock-analysis-server",
   version: "1.0.0",
 });
 
@@ -40,6 +41,12 @@ server.prompt(
   })
 );
 
-// Start receiving messages on stdin and sending messages on stdout
-const transport = new StdioServerTransport();
-await server.connect(transport);
+// 启动服务
+try {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+  console.debug("✅ MCP 服务已启动");
+} catch (error) {
+  console.error("❌ 服务启动失败:", error);
+  process.exit(1);
+}

@@ -87,6 +87,7 @@ export async function analyzeStock({ symbol = 'nvda' }) {
     resultStr += `趋势强度: ${result.prediction.strength}\n`;
     resultStr += `综合评分: ${result.prediction.score}\n`;
     resultStr += `预测结论: ${result.prediction.conclusion}\n`;
+    console.log(resultStr);
     return {
       content: [
         {

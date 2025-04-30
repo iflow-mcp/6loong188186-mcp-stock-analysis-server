@@ -1,13 +1,22 @@
 {
-  "name": "stock-analysis-mcp",
+  "name": "mcp-stock-analysis-server",
   "type": "module",
   "version": "1.0.0",
   "description": "股票分析工具包，提供技术指标计算和新闻分析功能",
   "main": "server.js",
+  "bin": {
+    "mcp-stock-analysis-server": "server.js"
+  },
+  "files": [
+    "src/",
+    "server.js",
+    "example/", 
+    "README.md"
+  ],
   "scripts": {
-    "preview": "npx @modelcontextprotocol/inspector node server.js",
     "start": "node server.js",
-    "test": "node example/example.js"
+    "example": "node example/example.js",
+    "inspector": "npx @modelcontextprotocol/inspector node server.js"
   },
   "keywords": [
     "stock",
