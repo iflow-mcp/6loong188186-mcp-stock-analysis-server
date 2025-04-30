@@ -5,8 +5,9 @@
   "description": "股票分析工具包，提供技术指标计算和新闻分析功能",
   "main": "index.js",
   "scripts": {
-    "test": "npx @modelcontextprotocol/inspector node index.js",
-    "start": "node index.js"
+    "preview": "npx @modelcontextprotocol/inspector node index.js",
+    "start": "node index.js",
+    "test": "node example.js"
   },
   "keywords": [
     "stock",

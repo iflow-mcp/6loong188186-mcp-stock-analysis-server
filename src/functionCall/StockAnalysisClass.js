@@ -50,10 +50,11 @@ class StockAnalysis {
 
       // 计算技术指标
       const indicators = this.calculateIndicators(stockData.prices);
+      console.log('indicators值', indicators);
 
       // 获取新闻数据（如果需要）
       let newsAnalysis = null;
-      if (options.includeNews) {
+      if (options.includeNews && process.env.NEWS_API_KEY) {
         const newsData = await this.dataFetcher.fetchNewsData(symbol);
         newsAnalysis = await this.newsAnalyzer.analyzeNews(newsData);
       }
@@ -71,7 +72,7 @@ class StockAnalysis {
         timestamp: new Date().toISOString()
       };
     } catch (error) {
-      console.error('分析趋势时出错:', error);
+      // console.error('分析趋势时出错:', error);
       throw error;
     }
   }

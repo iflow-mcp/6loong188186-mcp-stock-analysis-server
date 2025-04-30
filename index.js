@@ -11,9 +11,9 @@ const server = new McpServer({
 
 server.tool(
   'stock-analysis',
-  '根据用户输入智能提取与分析股票',
+  'Intelligently extract stock codes and analyze stocks based on user input, call the stock analysis function, and return analysis results',
   {
-    symbol: z.string().describe('股票代码，不要有空格/歧义'),
+    symbol: z.string().describe('Stock code, no spaces/ambiguities'),
   },
   analyzeStock
 );
@@ -21,9 +21,9 @@ server.tool(
 
 server.prompt(
   "parameter_check",
-  "股票参数检查",
+  "Stock code check",
   {
-    symbol: z.string().describe("股票代码，不要有空格/歧义"),
+    symbol: z.string().describe("Stock code, no spaces/ambiguities"),
   },
   ({ symbol }) => ({
     messages: [{
@@ -43,4 +43,3 @@ server.prompt(
 // Start receiving messages on stdin and sending messages on stdout
 const transport = new StdioServerTransport();
 await server.connect(transport);
-console.log("Server started");

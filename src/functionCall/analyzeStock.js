@@ -9,7 +9,7 @@ import StockAnalysis from './StockAnalysisClass.js';
 // STOCK_API_KEY=your_alphavantage_api_key
 // NEWS_API_KEY=your_newsapi_key
 
-export async function analyzeStock({ stockSymbol = 'nvda' }) {
+export async function analyzeStock({ symbol = 'nvda' }) {
   try {
     // 创建股票分析实例
     const stockAnalyzer = new StockAnalysis({
@@ -21,7 +21,7 @@ export async function analyzeStock({ stockSymbol = 'nvda' }) {
 
     // 分析股票趋势
     // 可以使用股票代码（如 'AAPL'）或中国股票代码（如 '600519'）
-    const result = await stockAnalyzer.analyzeTrend(stockSymbol, {
+    const result = await stockAnalyzer.analyzeTrend(symbol, {
       period: 30, // 分析30天的数据
       includeNews: true // 包含新闻分析
     });
@@ -64,6 +64,7 @@ export async function analyzeStock({ stockSymbol = 'nvda' }) {
     resultStr += `股票名称: ${result.name}\n`;
     resultStr += `最新价格: ${result.lastPrice}\n`;
     resultStr += '\n===== 技术指标 =====\n';
+    resultStr += JSON.stringify(result.indicators, null, 2) + '\n';
     resultStr += `BOLL指标: ${result.indicators.boll}\n`;
     resultStr += `EMA指标: ${result.indicators.ema}\n`;
     resultStr += `MACD指标: ${result.indicators.macd}\n`;
@@ -89,19 +90,19 @@ export async function analyzeStock({ stockSymbol = 'nvda' }) {
     return {
       content: [
         {
-          role: 'text',
-          content: resultStr
+          type: 'text',
+          text: resultStr
         },
       ]
     };
 
   } catch (error) {
-    console.error('分析股票时出错:', error.message);
+    // console.error('分析股票时出错:', error.message);
     return {
       content: [
         {
-          role: 'text',
-          content: '分析股票时出错:' + error.message
+          type: 'text',
+          text: '分析股票时出错:' + error.message
         },
       ]
     };

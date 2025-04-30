@@ -44,7 +44,7 @@ class StockDataFetcher {
           throw new Error(`不支持的数据提供商: ${this.dataProvider}`);
       }
     } catch (error) {
-      console.error('获取股票数据失败:', error);
+      // console.error('获取股票数据失败:', error);
       throw error;
     }
   }
@@ -64,7 +64,7 @@ class StockDataFetcher {
       const url = `https://newsapi.org/v2/everything?q=${encodeURIComponent(companyName)}&language=zh&sortBy=publishedAt&apiKey=${this.newsApiKey}`;
 
       const response = await axios.get(url);
-      console.log(url, response.data);
+
 
       if (response.data && response.data.articles) {
         return response.data.articles.slice(0, 10); // 返回前10条新闻
@@ -72,7 +72,7 @@ class StockDataFetcher {
 
       return [];
     } catch (error) {
-      console.error('获取新闻数据失败:', error);
+      // console.error('获取新闻数据失败:', error);
       return []; // 返回空数组而不是抛出错误，因为新闻是可选的
     }
   }
@@ -145,7 +145,7 @@ class StockDataFetcher {
         prices
       };
     } catch (error) {
-      console.error('获取Yahoo Finance数据失败:', error);
+      // console.error('获取Yahoo Finance数据失败:', error);
       throw new Error(`Yahoo Finance API错误: ${error.message}`);
     }
   }
