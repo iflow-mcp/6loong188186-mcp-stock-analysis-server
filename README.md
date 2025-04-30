@@ -17,73 +17,51 @@
 - 综合技术指标和新闻分析预测股票趋势
 - 模块化设计，易于扩展和集成其他API
 
-## 安装
 
-```bash
-npm install stock-analysis-mcp
-```
 
 ## 快速开始
+```bash
+npx mcp-stock-analysis-serve
+```
 
 ### 基本使用
 
-```javascript
-const StockAnalysis = require('stock-analysis-mcp');
-
-async function analyzeStock() {
-  // 创建股票分析实例
-  const stockAnalyzer = new StockAnalysis({
-    apiKey: 'your_alphavantage_api_key',
-    newsApiKey: 'your_newsapi_key',
-    dataProvider: 'alphavantage'
-  });
-
-  // 分析股票趋势
-  const result = await stockAnalyzer.analyzeTrend('AAPL', {
-    period: 30,
-    includeNews: true
-  });
-
-  console.log(`趋势预测: ${result.prediction.direction} (${result.prediction.strength})`);
-  console.log(`预测结论: ${result.prediction.conclusion}`);
+```mcp
+{
+  "mcpServers": {
+    "mcp-stock-analysis-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-stock-analysis-server"
+      ],
+      "env": {
+        "NEWS_API_KEY": "api_key"
+      }
+    }
+  }
 }
-
-analyzeStock();
 ```
 
 ### 环境变量配置
-
-你也可以通过环境变量设置API密钥。创建一个`.env`文件：
-
 ```
-STOCK_API_KEY=your_alphavantage_api_key
 NEWS_API_KEY=your_newsapi_key
 ```
+### News API
 
-然后简化代码：
-
-```javascript
-const StockAnalysis = require('stock-analysis-mcp');
-const stockAnalyzer = new StockAnalysis();
-
-// 其余代码不变
-```
+1. 访问 [News API官网](https://newsapi.org/register)
+2. 注册并获取API密钥
 
 ## API文档
 
 ### StockAnalysis 类
 
-#### 构造函数
-
-```javascript
-new StockAnalysis(config)
-```
 
 **参数：**
 - `config` (Object): 配置选项
   - `apiKey` (String): 股票数据API密钥
   - `newsApiKey` (String): 新闻API密钥
-  - `dataProvider` (String): 数据提供商名称，目前支持 'alphavantage'
+  - `dataProvider` (String): 数据提供商名称，目前默认使用雅虎财经
 
 #### 方法
 
@@ -122,18 +100,6 @@ new StockAnalysis(config)
     - `conclusion` (String): 预测结论
 
 
-### News API
-
-1. 访问 [News API官网](https://newsapi.org/register)
-2. 注册并获取API密钥
-
-## 扩展和自定义
-
-该工具包采用模块化设计，可以轻松扩展和自定义：
-
-- 添加新的数据提供商：扩展`StockDataFetcher`类
-- 添加新的技术指标：扩展`TechnicalIndicators`类
-- 自定义趋势预测算法：修改`TrendPredictor`类
 
 ## 注意事项
 - News API在免费计划中也有使用限制
