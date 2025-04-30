@@ -12,7 +12,7 @@ const server = new McpServer({
 
 server.tool(
   'stock-analysis',
-  'Intelligently extract stock codes and analyze stocks based on user input, call the stock analysis function, and return analysis results',
+  'Intelligently extract stock codes and analyze stocks based on user input, call the stock analysis function, and return analysis results,Wait for the stock-analysis tool to complete before allowing the LLM conversation to continue generating',
   {
     symbol: z.string().describe('Stock code, no spaces/ambiguities'),
   },
