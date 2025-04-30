@@ -1,7 +1,7 @@
 {
   "name": "mcp-stock-analysis-server",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "股票分析工具包，提供技术指标计算和新闻分析功能",
   "main": "server.js",
   "bin": {
