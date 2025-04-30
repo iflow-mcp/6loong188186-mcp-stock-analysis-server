@@ -107,6 +107,10 @@ NEWS_API_KEY=your_newsapi_key
 ## 使用效果
 ![alt text](image-1.png)
 
+<video id="video" controls="" preload="none" poster="封面">
+      <source id="mp4" src="./usecase.mp4" type="video/mp4">
+</videos>
+
 ## 感谢打赏
 ![alt text](image.png)
 
