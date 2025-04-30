@@ -10,7 +10,7 @@
   "files": [
     "src/",
     "server.js",
-    "example/", 
+    "example/",
     "README.md"
   ],
   "scripts": {
