@@ -59,6 +59,8 @@ export async function analyzeStock({ symbol = 'nvda' }) {
     // console.log(`综合评分: ${result.prediction.score}`);
     // console.log(`预测结论: ${result.prediction.conclusion}`);
     let resultStr = '';
+    const today = new Date().toLocaleDateString()
+    resultStr +=`今天是${today}，以下是您请求的股票分析结果：\n`;
     resultStr += `===== 股票分析结果 =====\n`;
     resultStr += `股票代码: ${result.symbol}\n`;
     resultStr += `股票名称: ${result.name}\n`;
