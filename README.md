@@ -138,6 +138,9 @@ new StockAnalysis(config)
 ## 注意事项
 - News API在免费计划中也有使用限制
 
+## 感谢打赏
+![alt text](image.png)
+
 ## 许可证
 
 Apache License 2.0
