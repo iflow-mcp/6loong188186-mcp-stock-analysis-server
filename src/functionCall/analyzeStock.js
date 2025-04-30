@@ -29,35 +29,35 @@ export async function analyzeStock({ symbol = 'nvda' }) {
 
 
     // 打印分析结果
-    console.log('===== 股票分析结果 =====');
-    console.log(`股票代码: ${result.symbol}`);
-    console.log(`股票名称: ${result.name}`);
-    console.log(`最新价格: ${result.lastPrice}`);
-    console.log('\n===== 技术指标 =====');
-    console.log('BOLL指标:', result.indicators.boll);
-    console.log('EMA指标:', result.indicators.ema);
-    console.log('MACD指标:', result.indicators.macd);
-    console.log('RSI指标:', result.indicators.rsi);
-    console.log('SAR指标:', result.indicators.sar);
-    console.log('OBV指标:', result.indicators.obv);
-    console.log('成交量:', result.indicators.volume);
+    // console.log('===== 股票分析结果 =====');
+    // console.log(`股票代码: ${result.symbol}`);
+    // console.log(`股票名称: ${result.name}`);
+    // console.log(`最新价格: ${result.lastPrice}`);
+    // console.log('\n===== 技术指标 =====');
+    // console.log('BOLL指标:', result.indicators.boll);
+    // console.log('EMA指标:', result.indicators.ema);
+    // console.log('MACD指标:', result.indicators.macd);
+    // console.log('RSI指标:', result.indicators.rsi);
+    // console.log('SAR指标:', result.indicators.sar);
+    // console.log('OBV指标:', result.indicators.obv);
+    // console.log('成交量:', result.indicators.volume);
 
     if (result.newsAnalysis) {
-      console.log('\n===== 新闻分析 =====');
-      console.log(`情感倾向: ${result.newsAnalysis.sentiment}`);
-      console.log(`情感分数: ${result.newsAnalysis.score}`);
-      console.log('热点关键词:', result.newsAnalysis.keywords.join(', '));
-      console.log('相关新闻:');
+      // console.log('\n===== 新闻分析 =====');
+      // console.log(`情感倾向: ${result.newsAnalysis.sentiment}`);
+      // console.log(`情感分数: ${result.newsAnalysis.score}`);
+      // console.log('热点关键词:', result.newsAnalysis.keywords.join(', '));
+      // console.log('相关新闻:');
       result.newsAnalysis.articles.forEach((article, index) => {
-        console.log(`${index + 1}. ${article.title} (情感: ${article.sentiment})`);
+        // console.log(`${index + 1}. ${article.title} (情感: ${article.sentiment})`);
       });
     }
 
-    console.log('\n===== 趋势预测 =====');
-    console.log(`趋势方向: ${result.prediction.direction}`);
-    console.log(`趋势强度: ${result.prediction.strength}`);
-    console.log(`综合评分: ${result.prediction.score}`);
-    console.log(`预测结论: ${result.prediction.conclusion}`);
+    // console.log('\n===== 趋势预测 =====');
+    // console.log(`趋势方向: ${result.prediction.direction}`);
+    // console.log(`趋势强度: ${result.prediction.strength}`);
+    // console.log(`综合评分: ${result.prediction.score}`);
+    // console.log(`预测结论: ${result.prediction.conclusion}`);
     let resultStr = '';
     resultStr += `===== 股票分析结果 =====\n`;
     resultStr += `股票代码: ${result.symbol}\n`;
@@ -65,13 +65,13 @@ export async function analyzeStock({ symbol = 'nvda' }) {
     resultStr += `最新价格: ${result.lastPrice}\n`;
     resultStr += '\n===== 技术指标 =====\n';
     resultStr += JSON.stringify(result.indicators, null, 2) + '\n';
-    resultStr += `BOLL指标: ${result.indicators.boll}\n`;
-    resultStr += `EMA指标: ${result.indicators.ema}\n`;
-    resultStr += `MACD指标: ${result.indicators.macd}\n`;
-    resultStr += `RSI指标: ${result.indicators.rsi}\n`;
-    resultStr += `SAR指标: ${result.indicators.sar}\n`;
-    resultStr += `OBV指标: ${result.indicators.obv}\n`;
-    resultStr += `成交量: ${result.indicators.volume}\n`;
+    // resultStr += `BOLL指标: ${result.indicators.boll}\n`;
+    // resultStr += `EMA指标: ${result.indicators.ema}\n`;
+    // resultStr += `MACD指标: ${result.indicators.macd}\n`;
+    // resultStr += `RSI指标: ${result.indicators.rsi}\n`;
+    // resultStr += `SAR指标: ${result.indicators.sar}\n`;
+    // resultStr += `OBV指标: ${result.indicators.obv}\n`;
+    // resultStr += `成交量: ${result.indicators.volume}\n`;
     if (result.newsAnalysis) {
       resultStr += '\n===== 新闻分析 =====\n';
       resultStr += `情感倾向: ${result.newsAnalysis.sentiment}\n`;
@@ -97,7 +97,7 @@ export async function analyzeStock({ symbol = 'nvda' }) {
     };
 
   } catch (error) {
-    // console.error('分析股票时出错:', error.message);
+    // // console.error('分析股票时出错:', error.message);
     return {
       content: [
         {

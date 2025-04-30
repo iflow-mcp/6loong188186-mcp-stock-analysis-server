@@ -3,11 +3,11 @@
   "type": "module",
   "version": "1.0.0",
   "description": "股票分析工具包，提供技术指标计算和新闻分析功能",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "preview": "npx @modelcontextprotocol/inspector node index.js",
-    "start": "node index.js",
-    "test": "node example.js"
+    "preview": "npx @modelcontextprotocol/inspector node server.js",
+    "start": "node server.js",
+    "test": "node example/example.js"
   },
   "keywords": [
     "stock",
