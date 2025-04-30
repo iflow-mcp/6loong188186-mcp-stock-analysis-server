@@ -16,7 +16,7 @@
     "news-analysis",
     "trend-prediction"
   ],
-  "author": "",
+  "author": "oumingliang",
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.10.2",

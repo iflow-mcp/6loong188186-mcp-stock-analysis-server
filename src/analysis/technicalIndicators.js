@@ -70,7 +70,7 @@ class TechnicalIndicators {
    * @param {number} max - 最大值
    * @returns {Object} SAR指标数据
    */
-  calculateSAR(prices, step = 0.02, max = 0.2) {
+  calculateSAR(prices, step = 2, max = 20) {
     // 由于technicalindicators库没有直接提供SAR，这里手动实现
     const highs = prices.map(p => p.high);
     const lows = prices.map(p => p.low);
@@ -183,7 +183,7 @@ class TechnicalIndicators {
    * @param {number} period - 周期
    * @returns {Object} RSI指标数据
    */
-  calculateRSI(prices, period = 14) {
+  calculateRSI(prices, period = 6) {
     const input = {
       values: prices.map(p => p.close),
       period
